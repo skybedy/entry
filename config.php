@@ -7,7 +7,7 @@
     define('DB_NAME','timechip_cz');
     define('DB_USER','skybedy');
     define('DB_PASS','yCTdC6Zzg6zNYi');
-    define('YEAR','2023');
+    define('YEAR','2025');
    // define('SMTP','smtp.hnojniknet.cz');
    // define('SMTP','smtp.vodafonemail.cz');
   //define('SMTP','smtp.t-email.cz');

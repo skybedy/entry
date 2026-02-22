@@ -31,7 +31,7 @@ class Prihlaska extends Controller{
             
             
             
-            if($this->model->IdZavodu == 38){
+            if($this->model->IdZavodu == 14){
                 $this->view->ponozky = $this->model->Ponozky();
             }
            

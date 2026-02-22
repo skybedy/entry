@@ -66,11 +66,12 @@
 	$str .= '<div class="form-group">';
 	$str .= '<select name="rok_narozeni_'.$i.'" class="form-control required placeholder">';  
 	$str .=	 '<option value="">Rok narození</option>';  
-	for($k=1920;$k<=2018;$k++){
+	for($k=1925;$k<=2023;$k++){
 	    $str .= '<option value="'.$k.'" '.((isset($udaje['rok_narozeni_'.$i]) && $udaje['rok_narozeni_'.$i] == $k) ? 'selected="selected"' : '').'>'.$k.'</option>';
 	}
 	$str .= '</select>';
 	$str .= '</div></div>';
+	
 	$str .= '<div class="col-lg-4">';
 	$str .= '<div class="form-group">';
 	$str .= '<select name="pohlavi_'.$i.'" class="form-control required placeholder">';  
@@ -80,8 +81,9 @@
 	$str .= '</select>';
 	$str .= '</div></div>';
         
-        $str .= '<div class="col-lg-4">';
-	/*
+   /*   
+	$str .= '<div class="col-lg-4">';
+	
         $str .= '<div class="form-group">';
         $str .= '<select name="tricko_'.$i.'" class="form-control placeholder  required"><option value="" selected>Tričko</option><option value="bez">Bez trička</option>';
 
@@ -89,9 +91,9 @@
             $str .= '<option value="'.$val.'"'.((isset($udaje['tricko_'.$i]) && $udaje['tricko_'.$i] == $val) ? 'selected="selected"' : '').'>'.$val.'</option>';
         }
         $str .= '</select>';
-        $str .= '</div>'; */
-        $str .=  '</div>';
-	$str .= '</div>';
+        $str .= '</div>'; 
+        $str .=  '</div>';      */
+	$str .= '</div>'; 
 	
 	$str .= '<div class="form-group">';
 	$str .= '<select name="stat_'.$i.'" class="form-control required placeholder">';

@@ -1,7 +1,7 @@
 
 <?php
 class Prihlaska_Model extends Model{
-    private $vychozi_vs = 2300023;
+    private $vychozi_vs = 2500001;
 	public $sqlzavody;
 	public $sqlprihlasky;
 	public  $sqlpodzavody;
@@ -156,7 +156,7 @@ class Prihlaska_Model extends Model{
     
     //v případě 1 a 2 se bere typ z metody TpPrihlasky, která je volána xhr finisf, v případě 3 je typ_prihlášky  dodáván ručně v kontroleru
     public function xhrSaveToDB($typ_prihlasky){
-	if($this->IdZavodu == 6){
+	if($this->IdZavodu == 6000){
 	    $tp = $typ_prihlasky;
 	}
 	else{
@@ -399,7 +399,7 @@ class Prihlaska_Model extends Model{
 
     private function Hlasky($typ_hlasky){
 	$str = '';
-	$dovetek = 'V případě nejasností nás kontaktujte prostřednictvím e-mailu na <a href="mailto://info@timechip.cz">info@timechip.cz</a>, nebo telefonicky na číslo +420 776 131313.<br />';
+	$dovetek = 'V případě nejasností nás kontaktujte prostřednictvím e-mailu na <a href="mailto://timechip.cz@gmail.com">timechip.cz@gmail.com</a>, nebo telefonicky na číslo +420 776 131313.<br />';
 	$dovetek .= 'Zpět do formuláře se můžete vrátit <a id="navrat_do_formulare" href="#">zde.</a>'; 
 	switch($typ_hlasky){
 	    case 'osoba':
@@ -414,7 +414,7 @@ class Prihlaska_Model extends Model{
 	    break;
 	    case 'uspesne_prihlaseni_zal':
 	    $str .= 'Děkujeme za přihlášení, na vaši e-mailovou adresu byla odeslána zpráva s dalšími informacemi.<br />
-V případě, že vám e-mail nepřijde (zkontrolujte si i složku s nevyžádanou poštou), nenajdete se ve výpisu přihlášek, nebo narazíte na jiný problém, kontaktujte nás prosím buď prostřednictvím e-mailu na <a href="mailto:info@timechip.cz">info@timechip.cz</a>, nebo telefonicky
+V případě, že vám e-mail nepřijde (zkontrolujte si i složku s nevyžádanou poštou), nenajdete se ve výpisu přihlášek, nebo narazíte na jiný problém, kontaktujte nás prosím buď prostřednictvím e-mailu na <a href="mailto:timechip.cz@gmail.com">timechip.cz@gmail.com</a>, nebo telefonicky
 na +420 776131313.';
 	    break;
 	    
@@ -502,6 +502,7 @@ na +420 776131313.';
 	//mail  člověku přijde i když se třeba zkusí duplicitně přihlásít, což je špatně
 	$this->MailZavodnikovi($_GET['mail']);
 	$this->UpdateUdajuEnduro();
+
 	$this->UpdateOsobyCiziZdroje();
 	
 	echo json_encode($str);
@@ -879,7 +880,7 @@ na +420 776131313.';
 			$sth3 = $this->db->prepare($sql3);
 			$sth3->execute(Array(':ids' => $this->udaje['ids'],':poradi_podzavodu' => $this->udaje['poradi_podzavodu']));
 		}
-		//$this->MailZavodnikovi('');
+		$this->MailZavodnikovi('');
 		unset($_POST);
 	    }
 	}
@@ -967,7 +968,7 @@ na +420 776131313.';
 		    $mail1->Host = SMTP;
                     $mail1->CharSet = 'UTF-8';
 		    //$mail1->Host = "smtp.vodafonmail.cz";
-		    $mail1->From = "info@timechip.cz";
+		    $mail1->From = "timechip.cz@gmail.com";
 		    $mail1->FromName = "TimeChip";
 		    if($mail){
 			$mail1->AddAddress($mail);
@@ -1021,7 +1022,7 @@ na +420 776131313.';
             $mail->IsSMTP();
             $mail->Host = SMTP;
             $mail->CharSet = 'UTF-8';
-            $mail->From = "info@timechip.cz";
+            $mail->From = "timechip.cz@gmail.com";
             $mail->FromName = $this->udaje['jmeno_1'].' '.$this->udaje['prijmeni_1'];
             $mail->AddAddress($dbdata1->mail);
             $mail->IsHTML(true);
@@ -1031,7 +1032,7 @@ na +420 776131313.';
             $mail->Body .= "VS: $this->vs<br>";
             $mail->Body .= "<hr>";
             if(!$mail->Send()){
-                echo "<p>Vznikl nejaky problem a zprava nebyla odeslana. Pokud muzete, kontaktujte nas prosim bud telefonicky na 776131313, nebo pomoci e-mailu na adresu <a href=\"mailto:info@timechip.cz\">info@timechip.cz</a>.</p>";
+                echo "<p>Vznikl nejaky problem a zprava nebyla odeslana. Pokud muzete, kontaktujte nas prosim bud telefonicky na 776131313, nebo pomoci e-mailu na adresu <a href=\"mailto:timechip.cz@gmail.com\">timechip.cz@gmail.com</a>.</p>";
                 exit;
             }
         }
@@ -1058,8 +1059,9 @@ na +420 776131313.';
 
 
         $mail1->CharSet = 'UTF-8';
-        $mail1->addReplyTo($this->mail_na_poradatele);
+       
         $mail1->setFrom('info@timechip.cz', 'TimeChip');
+	  $mail1->addReplyTo($this->mail_na_poradatele);
         if($mail){
             $mail1->AddAddress($mail);
         }
@@ -1092,10 +1094,20 @@ na +420 776131313.';
             $mail1->Body .= "Datum narození: {$_GET['den_narozeni']}.{$_GET['mesic_narozeni']}.{$_GET['rocnik']}<br />";
             $mail1->Body .= "Telefon: {$_GET['telefon']}<br />";
             $mail1->Body .= '<hr />';
-			$mail1->Body .= "<p><b style='color:red'>V případě, pokud se přihlásíte a na závody nakonec nepojedete, dejte prosím vědět na info@timechip.cz, ať se zbytečně netiskne přihláška, díky.</b></p>";
+			$mail1->Body .= "<p><b style='color:red'>V případě, pokud se přihlásíte a na závody nakonec nepojedete, dejte prosím vědět na timechip.cz@gmail.com, ať se zbytečně netiskne přihláška, díky.</b></p>";
             $mail1->Body .= 'Olga Válková<br/>';
             $mail1->Body .= 'E-mail: <a href="pobyty@sikland.cz">pobyty@sikland.cz</a><br />';
             $mail1->Body .= '<hr />';
+        }
+
+	  elseif($this->IdZavodu == 4 ){ // sikland winter
+            $mail1->Body .= 'Dobrý den, děkujeme za přihlášku k závodu '.$this->NazevZavodu.'<br />';
+            $mail1->Body .= '<hr />';
+		$mail1->Body .= 'Startovné se hradí až v den závodu v rámci registrace v den závodu';
+            $mail1->Body .= '<hr />';	
+		$mail1->Body .= $this->poradatel.'<br />';
+            $mail1->Body .= 'E-mail: <a href="mailto:'.$this->mail_na_poradatele.'">'.$this->mail_na_poradatele.'</a><br />';
+		$mail1->Body .= '<hr />';
         }
 
 
@@ -1119,7 +1131,7 @@ na +420 776131313.';
             $mail1->Body .= '<hr />';
         }
 			
-		elseif($this->IdZavodu == 30){ //krakonos
+	elseif($this->IdZavodu == 3000){ //krakonos
             $mail1->Body .= 'Dobrý den, děkujeme za přihlášku k seriálu '.$this->NazevZavodu.'.<br />';
             $mail1->Body .= '<hr />';
             /*
@@ -1144,7 +1156,7 @@ na +420 776131313.';
 				$mail1->Body .= "Rok narození: {$this->udaje['rok_narozeni']}<br />";
 				$mail1->Body .= "Telefon: {$this->udaje['telefon_1']}<br />";
 				$mail1->Body .= '<hr />';
-				$mail1->Body .= "<p><b style='color:red'>V případě, pokud se přihlásíte a na závody nakonec nepojedete, dejte prosím vědět na info@timechip.cz, ať se zbytečně netiskne přihláška, díky.</b></p>";
+				$mail1->Body .= "<p><b style='color:red'>V případě, pokud se přihlásíte a na závody nakonec nepojedete, dejte prosím vědět na timechip.cz@gmail.com, ať se zbytečně netiskne přihláška, díky.</b></p>";
 				$mail1->Body .= $this->poradatel.'<br />';
 				$mail1->Body .= 'E-mail: <a href="mailto:'.$this->mail_na_poradatele.'">'.$this->mail_na_poradatele.'</a><br />';
 				$mail1->Body .= ($this->telefon_na_poradatele == true) ? ('Tel: '.$this->telefon_na_poradatele) : ('');
@@ -1153,8 +1165,180 @@ na +420 776131313.';
 			}
 
 
+			elseif($this->IdZavodu == 2){ //Perun
+				$mail1->Body .= 'Ahoj Vyzyvateli Peruna.<br />';
+				$mail1->Body .= 'První nástrahu formou registrace jsi úspěšně zvládl. Nyní Tě čeká druhá nástraha formou platby. Pro úspěšné dokončení registrace prověď platbu.<br />';
+				$mail1->Body .= 'Na číslo účtu - '.$this->cislo_uctu.'<br />';
+				$mail1->Body .= 'Částka - '.$this->startovne_kc.'Kč.<br />';
+				$mail1->Body .= 'Variabilni symbol - '.$this->vs.'<br />';
+				$mail1->Body .= 'Do zprávy pro příjemce vyplň – PERUN SKYMARATHON<br />';
+				$mail1->Body .= '<hr />';
+				
+				$mail1->Body .= 'Pro zahraniční platby:<br />';
+				$mail1->Body .= 'Proveď Evropskou SEPA Platbu pouze v EURECH<br />';
+				$mail1->Body .= 'Na č.účtu - '.$this->cislo_uctu.'<br />';
+				$mail1->Body .= 'IBAN - '.$this->iban.'<br />';
+				$mail1->Body .= 'SWIFT - '.$this->swift.'<br />';
+				
+				$mail1->Body .= 'Platba – SkyMarathon – 33€<br />';
+				$mail1->Body .= 'Variabilni symbol - '.$this->vs.'<br />';
+				$mail1->Body .= 'Do zprávy pro příjemce vyplň – PERUN SKYMARATHON<br />';
+				$mail1->Body .= 'Poplatky musíš zaškrtnout OUR. Pokud budou strženy poplatky z azahraniční platbu na účtě Peruna, nebude Vaše startovné uznáno jako zaplacené. <br />';
+				$mail1->Body .= 'Ti kdož nemají uhrazené startovné do 30.3.2025 nebudou mít nárok na tričko v ceně startovného, jelikož po tomto datu jdou trika do tisku s objednávkou počtu kusů trik!!! Takže na to nezapomeň.  A opět jako minulý rok Perun pomáhá maminkám s postiženými dětmi, tedy spolku NIKDY NEJSI SÁM opět připadne část tvého startovného.<br />';
+				$mail1->Body .= 'Těšíme se na startovní čáře Peruna 2025<br />';
+				$mail1->Body .= 'Ahoj<br />';
+				$mail1->Body .= '<hr />';
+				$mail1->Body .= '<hr />';
+				$mail1->Body .= '<hr />';
+				
+				$mail1->Body .= 'Hello Perun challenger.<br />';
+				$mail1->Body .= 'The first step – to registrate on race you´ve already done. The next step is to realize a payment to finish succesfully the registration.<br />';
+				$mail1->Body .= 'Account number - '.$this->cislo_uctu.'<br />';
+				$mail1->Body .= 'Payment – SkyMarathon – '.$this->startovne_kc.'Kč.<br />';
+				$mail1->Body .= 'Fill the specific number - '.$this->vs.'<br />';
+				$mail1->Body .= 'IBAN - '.$this->iban.'<br />';
+				$mail1->Body .= 'SWIFT - '.$this->swift.'<br />';
+				$mail1->Body .= 'In to the message for reciever fill in – PERUN  SKYMARATHON<br />';
+				$mail1->Body .= 'For foreign payment you must implement European SEPA Payment only in Euro!!!<br />';
+				$mail1->Body .= 'Payment – SkyMarathon 33€<br />';
+				$mail1->Body .= 'Fees - choose OUR<br />';
+				$mail1->Body .= 'If  your entry payment will be lower because of the  fees  for foreign payment, it will be not considered as paid..<br />';
+				$mail1->Body .= 'Those who have paid the entry payment till March 30, 2025 will be entitled to get a t-shirt.  Unfortunatelly it´s not posiible after this date because the concrete number of registered and paid T-shirts are going  to print !!! So  don´t forget about it. And again like last year Perun helps mothers with disabled children in association called NIKDY NEJSI SÁM  (you are never alone) so some part of your payment goes to their account. <br />';
+				$mail1->Body .= 'looking forward on the start line of Perun 2025<br />';
+				$mail1->Body .= 'Have nice day<br />';
+				$mail1->Body .= '<hr />';
+				$mail1->Body .= $this->poradatel.'<br />';
+				$mail1->Body .= 'E-mail: <a href="mailto:'.$this->mail_na_poradatele.'">'.$this->mail_na_poradatele.'</a><br />';
+				$mail1->Body .= '<hr />';
+	
+			    }
 
-        else{//default 
+			    elseif($this->IdZavodu == 3)
+			    { 
+				if($this->udaje['poradi_podzavodu'] == 1){
+
+
+				$mail1->Body .= "Dobrý den, děkujeme za přihlášku k závodu $this->NazevZavodu $this->RokZavodu<br />";
+				$mail1->Body .= '<hr />';
+				$mail1->Body .= 'Vaše údaje jsou:<br />';
+				$mail1->Body .= "Jméno a příjmení: {$this->udaje['jmeno_1']} {$this->udaje['prijmeni_1']}<br />"; 
+				$mail1->Body .= "Oddíl nebo místo bydliště: {$this->udaje['prislusnost']}<br />";
+				$mail1->Body .= "Rok narození: {$this->udaje['rok_narozeni']}<br />";
+				$mail1->Body .= "Telefon: {$this->udaje['telefon_1']}<br />";
+				$mail1->Body .= '<hr />';
+				$mail1->Body .= 'V případě, že budete chtít využít zvýhodněné startovné, je nutné do 14 dnů od registrace realizovat platbu podle následujících údajů:<br />';
+				$mail1->Body .= 'Číslo účtu: '.$this->cislo_uctu.'<br />';
+				$mail1->Body .= 'Částka: '.$this->startovne_kc.' Kč<br />';
+				$mail1->Body .= 'Variabilní symbol: '.$this->vs.'<br />';
+				$mail1->Body .= '<hr />';
+				$mail1->Body .= $this->poradatel.'<br />';
+				$mail1->Body .= 'E-mail: <a href="mailto:'.$this->mail_na_poradatele.'">'.$this->mail_na_poradatele.'</a><br />';
+				$mail1->Body .= ($this->telefon_na_poradatele == true) ? ('Tel: '.$this->telefon_na_poradatele) : ('');
+				$mail1->Body .= '<hr />';
+				}
+				else{
+					$mail1->Body .= 'V případě, že budete chtít využít zvýhodněné startovné, je nutné do 14 dnů od registrace realizovat platbu podle následujících údajů:<br />';
+					$mail1->Body .= '<hr />';
+					$mail1->Body .= 'Platební údaje:<br />';
+					$mail1->Body .= 'Číslo účtu: '.$this->cislo_uctu.'<br />';
+					$mail1->Body .= 'Částka: '.$this->startovne_kc.' Kč<br />';
+					$mail1->Body .= 'Variabilní symbol: '.$this->vs.'<br />';
+					$mail1->Body .= '<hr />';	
+				}
+			  }
+
+
+
+			  elseif($this->IdZavodu == 19000)
+			  { 
+			    if($this->udaje['poradi_podzavodu'] == 1)
+			    {
+
+
+			    $mail1->Body .= "Dobrý den, děkujeme za přihlášku k závodu $this->NazevZavodu $this->RokZavodu<br />";
+			    $mail1->Body .= '<hr />';
+			    $mail1->Body .= 'Vaše údaje jsou:<br />';
+			    $mail1->Body .= "Jméno a příjmení: {$this->udaje['jmeno_1']} {$this->udaje['prijmeni_1']}<br />"; 
+			    $mail1->Body .= "Oddíl nebo místo bydliště: {$this->udaje['prislusnost']}<br />";
+			    $mail1->Body .= "Rok narození: {$this->udaje['rok_narozeni']}<br />";
+			    $mail1->Body .= "Telefon: {$this->udaje['telefon_1']}<br />";
+			    $mail1->Body .= '<hr />';
+	    
+				$mail1->Body .= 'V případě, že budete chtít využít zvýhodněné startovné, je nutné do '.$this->konec_prihlasek.' realizovat platbu podle následujících údajů:<br />';
+			    $mail1->Body .= 'Číslo účtu: '.$this->cislo_uctu.'<br />';
+			    $mail1->Body .= 'Částka: '.$this->startovne_kc.' Kč<br />';
+			    $mail1->Body .= 'Variabilní symbol: '.$this->vs.'<br />';
+			    $mail1->Body .= '<hr />';
+			    $mail1->Body .= 'Info pro dospělé jednotlivce (hlavní závod) - členy ČTA se zaplacenými příspěvky pro rok 2024: Cenové zvýhodnění startovného bude řešeno po uskutečnění závodu individuálně. Částka rozdílu bude posléze vrácena na účet.<br />';
+			    $mail1->Body .= '<hr />';
+			    $mail1->Body .= $this->poradatel.'<br />';
+			    $mail1->Body .= 'E-mail: <a href="mailto:'.$this->mail_na_poradatele.'">'.$this->mail_na_poradatele.'</a><br />';
+			    $mail1->Body .= ($this->telefon_na_poradatele == true) ? ('Tel: '.$this->telefon_na_poradatele) : ('');
+			    $mail1->Body .= '<hr />';
+			    }
+			    else
+			    {
+				    $mail1->Body .= 'Dobrý den, děkujeme za přihlášku k závodu '.$this->NazevZavodu.'.<br />';
+				    $mail1->Body .= '<hr />';
+				    $mail1->Body .= 'Platební údaje:<br />';
+				    $mail1->Body .= 'Číslo účtu: '.$this->cislo_uctu.'<br />';
+				    $mail1->Body .= 'Částka: '.$this->startovne_kc.' Kč<br />';
+				    $mail1->Body .= 'Variabilní symbol: '.$this->vs.'<br />';
+				    $mail1->Body .= '<hr />';	
+			    }
+			}
+
+
+
+			    elseif($this->IdZavodu == 10000)
+			    { 
+				if($this->udaje['poradi_podzavodu'] < 4){
+
+
+				$mail1->Body .= "Dobrý den, děkujeme za přihlášku k závodu $this->NazevZavodu $this->RokZavodu<br />";
+				$mail1->Body .= '<hr />';
+				$mail1->Body .= 'Vaše údaje jsou:<br />';
+				$mail1->Body .= "Jméno a příjmení: {$this->udaje['jmeno_1']} {$this->udaje['prijmeni_1']}<br />"; 
+				$mail1->Body .= "Oddíl nebo místo bydliště: {$this->udaje['prislusnost']}<br />";
+				$mail1->Body .= "Rok narození: {$this->udaje['rok_narozeni']}<br />";
+				$mail1->Body .= "Telefon: {$this->udaje['telefon_1']}<br />";
+				$mail1->Body .= '<hr />';
+		
+				$mail1->Body .= 'V případě, že budete chtít využít zvýhodněné startovné, je nutné do '.$this->konec_prihlasek.' realizovat platbu podle následujících údajů:<br />';
+				$mail1->Body .= 'Číslo účtu: '.$this->cislo_uctu.'<br />';
+				$mail1->Body .= 'Částka: '.$this->startovne_kc.' Kč<br />';
+				$mail1->Body .= 'Variabilní symbol: '.$this->vs.'<br />';
+				$mail1->Body .= 'Do poznámky pro příjemce vložte prosím své jméno a příjmení a text "PB2024".<br />';
+				$mail1->Body .= '<hr />';
+				$mail1->Body .= $this->poradatel.'<br />';
+				$mail1->Body .= 'E-mail: <a href="mailto:'.$this->mail_na_poradatele.'">'.$this->mail_na_poradatele.'</a><br />';
+				$mail1->Body .= ($this->telefon_na_poradatele == true) ? ('Tel: '.$this->telefon_na_poradatele) : ('');
+				$mail1->Body .= '<hr />';
+				}
+				else{
+					$mail1->Body .= 'Dobrý den, děkujeme za přihlášku k závodu '.$this->NazevZavodu.'.<br />';
+					$mail1->Body .= '<hr />';
+					$mail1->Body .= 'Platební údaje:<br />';
+					$mail1->Body .= 'Číslo účtu: '.$this->cislo_uctu.'<br />';
+					$mail1->Body .= 'Částka: '.$this->startovne_kc.' Kč<br />';
+					$mail1->Body .= 'Variabilní symbol: '.$this->vs.'<br />';
+					$mail1->Body .= 'Do poznámky pro příjemce vložte prosím své jméno a příjmení a text "PB2024".<br />';
+					$mail1->Body .= '<hr />';	
+				}
+			  }
+
+		
+
+
+
+
+
+
+
+
+
+
+			    else{//default 
             //$mail1->Body .= 'Dobrý den, děkujeme za přihlášku k závodu '.$this->NazevZavodu.' '.YEAR.'.<br />';
             $mail1->Body .= "Dobrý den, děkujeme za přihlášku k závodu $this->NazevZavodu $this->RokZavodu<br />";
             $mail1->Body .= '<hr />';
@@ -1176,11 +1360,11 @@ na +420 776131313.';
             $mail1->Body .= '<hr />';
         }
         if(!$mail1->Send()){
-            echo "<p>Vznikl nejaky problem a zprava nebyla odeslana. Pokud muzete, kontaktujte nas prosim bud telefonicky na 776131313, nebo pomoci e-mailu na adresu <a href=\"mailto:info@timechip.cz\">info@timechip.cz</a>.</p>";
+            echo "<p>Vznikl nejaky problem a zprava nebyla odeslana. Pokud muzete, kontaktujte nas prosim bud telefonicky na 776131313, nebo pomoci e-mailu na adresu <a href=\"mailto:timechip.cz@gmail.com\">timechip.cz@gmail.com</a>.</p>";
             exit;
         }
         $this->MailPoradateli();
-        $this->MailPoradatelPrihlasenii();
+      //  $this->MailPoradatelPrihlasenii();
     }		
 
 	
@@ -1194,28 +1378,9 @@ na +420 776131313.';
 	    isset($this->udaje['pohlavi']) ? $pohlavi = $this->udaje['pohlavi'] : ''; 
 	    isset($this->udaje['pohlavi_1']) ? $pohlavi = $this->udaje['pohlavi_1'] : ''; 
             
-		if($this->IdZavodu == 1){
-			$this->id_kategorie = $this->udaje['id_kategorie']; //sikland winter race
-			$this->kategorie = $this->udaje['id_kategorie']; //sikland winter race
+		if($this->IdZavodu == 6){
+			$this->VyberKategorieBezPoradiPodzavodu();
 		}
-
-		elseif($this->IdZavodu == 9){ //hobby
-			if(isset($this->udaje["open"])){
-				$this->VyberKategorieOpen($this->udaje['poradi_podzavodu']);
-			}
-			else{
-				$this->VyberKategorieDefault($this->udaje['poradi_podzavodu']);
-			}
-		}
-
-		
-            
-
-            
-            
-            
-     
-
 
     	else{
 			$this->VyberKategorieDefault($this->udaje['poradi_podzavodu']);
@@ -1226,9 +1391,11 @@ na +420 776131313.';
 	    isset($this->udaje['pohlavi']) ? $pohlavi = $this->udaje['pohlavi'] : ''; 
 	   // $vek = date('Y') - $this->udaje['rok_narozeni'] + 1; //jednicka pripoctena jen do 31.12
 	    $vek = date('Y') - $this->udaje['rok_narozeni']; 
-	    $sql = "SELECT * FROM kategorie_{$this->RokZavodu} WHERE id_zavodu = '$this->IdZavodu' AND pohlavi = :pohlavi AND :vek BETWEEN vek_start AND vek_konec AND poradi_podzavodu = :poradi_podzavodu AND paralelni_kategorie = 0";
-            $sth = $this->db->prepare($sql);
-	    $sth->execute(Array(':pohlavi' => $pohlavi,':vek' => $vek,':poradi_podzavodu' => $poradi_podzavodu));
+	    $sql = "SELECT * FROM kategorie_{$this->RokZavodu} WHERE id_zavodu = $this->IdZavodu AND pohlavi = '$pohlavi' AND $vek BETWEEN vek_start AND vek_konec AND poradi_podzavodu = $poradi_podzavodu AND paralelni_kategorie = 0";
+          
+	 
+	    $sth = $this->db->prepare($sql);
+	    $sth->execute(Array(':id_zavodu' => $this->IdZavodu,':pohlavi' => $pohlavi,':vek' => $vek,':poradi_podzavodu' => $poradi_podzavodu));
 	    if($sth->rowCount()){ 
 		$data1 =  $sth->fetchObject();
 		$this->kategorie = $data1->nazev_k;
@@ -1426,12 +1593,12 @@ na +420 776131313.';
 	    $sth1->execute();
 	    if($sth1->rowCount()){
 		while($dbdata1 = $sth1->fetchObject()){
-            $this->cena_tricka_z_db = $dbdata1->tricko;
-		    if($dbdata1->id_meny == 1){
-			$this->startovne_z_db_kc = $dbdata1->castka;
-			if($dbdata1->vychozi_startovne){
-			    $this->vychozi_startovne = $this->startovne_z_db_kc;
-			}
+            	$this->cena_tricka_z_db = $dbdata1->tricko;
+		    	if($dbdata1->id_meny == 1){
+				$this->startovne_z_db_kc = $dbdata1->castka;
+				if($dbdata1->vychozi_startovne){
+			    		$this->vychozi_startovne = $this->startovne_z_db_kc;
+				}
 		    }
 		    elseif($dbdata1->id_meny == 2){
 			$this->startovne_z_db_eu = $dbdata1->castka;
@@ -1445,28 +1612,139 @@ na +420 776131313.';
 	}
 	
 	private function Startovne(){
-            if ($this->IdZavodu == 1) { //winter sikland race
-                if($this->udaje['id_kategorie'] < 5 OR $this->udaje['id_kategorie'] > 8){
-					$pocet_clenu = Session::get('pocet_clenu');
+            
+		if ($this->IdZavodu == 3) 
+		{ 
+			if($this->udaje['poradi_podzavodu'] == 1)
+			{
+				$this->startovne_kc = $this->startovne_z_db_kc;
+
+				
+			/*	if(isset($this->udaje['tricko']))
+				{
+					if($this->udaje['tricko'] != 'bez')
+					{
+						$this->startovne_kc = $this->startovne_kc + $this->cena_tricka_z_db;
+
+						$this->vychozi_startovne = $this->startovne_kc;
+					}
+				}  */
+
+			}
+			elseif($this->udaje['poradi_podzavodu'] == 2)
+			{
+				$this->vychozi_startovne = 1000;
+
+				
+		/*		for($i=1;$i<=$this->udaje['pocet_clenu'];$i++)
+        {
+
+					if($this->udaje['tricko_'.$i] != 'bez'){
+					  	
+						$this->vychozi_startovne += 250;
+				    	}
+				}    */
+
+				$this->startovne_kc = $this->vychozi_startovne;
+			}
+            }
+
+		elseif ($this->IdZavodu == 4) 
+		{ 
+			$this->startovne_kc = 0;
+
+			$this->vychozi_startovne = $this->startovne_kc;
+		}
+
+
+
+		elseif ($this->IdZavodu == 100000) 
+		{ 
+			if($this->udaje['poradi_podzavodu'] < 4)
+			{
+				$this->startovne_kc = $this->startovne_z_db_kc;
+
+				if(isset($this->udaje['tricko']))
+				{
+					if($this->udaje['tricko'] != 'bez')
+					{
+						$this->startovne_kc = $this->startovne_kc + $this->cena_tricka_z_db;
+
+						$this->vychozi_startovne = $this->startovne_kc;
+					}
+				}
+
+			}
+			else
+			{
+				$this->vychozi_startovne = 400;
+
+				/*
+				for($i=1;$i<=$this->udaje['pocet_clenu'];$i++){
+
+					if($this->udaje['tricko_'.$i] != 'bez'){
+					  	
+						$this->vychozi_startovne += 400;
+				    	}
+				}*/
+
+				$this->startovne_kc = $this->vychozi_startovne;
+			}
+            }
+
+
+
+
+
+			
+			elseif($this->IdZavodu == 6){
+				$vek = date('Y') - $this->udaje['rok_narozeni'];
+				if($vek < 16){
+					$this->vychozi_startovne = 100;
 				}
 				else{
-					$pocet_clenu = 1;
+					$this->vychozi_startovne = 250;
 				}
-				$this->vychozi_startovne = $this->startovne_z_db_kc * $pocet_clenu;
-                
-				
-				if($this->udaje['id_kategorie'] == 9) $this->startovne_z_db_kc = 2300;
-				$this->vychozi_startovne = $this->startovne_z_db_kc * $pocet_clenu;
-                $this->startovne_kc = $this->vychozi_startovne;
-            }
+				$this->startovne_kc = $this->vychozi_startovne;
 			
-			elseif($this->IdZavodu == ""){
 			}
 
 
+			elseif($this->IdZavodu == 19000){
+				$vek = date('Y') - $this->udaje['rok_narozeni'];
+				
+				
+				if($this->udaje['poradi_podzavodu'] == 1 && $vek < 16 ){
+					$this->vychozi_startovne = 250;
+				}
+
+				
+				
+				
+				$this->startovne_kc = $this->vychozi_startovne;
+			
+			}
+
             else{ //default
-				$this->startovne_kc = $this->startovne_z_db_kc;
-				$this->startovne_eu = $this->startovne_z_db_eu;
+
+		
+			$this->startovne_kc = $this->startovne_z_db_kc;
+
+			if(isset($this->udaje['tricko']))
+			{
+				if($this->udaje['tricko'] != 'bez')
+				{
+					$this->startovne_kc = $this->startovne_kc + $this->cena_tricka_z_db;
+					$this->vychozi_startovne = $this->startovne_kc;
+				}
+			}
+
+
+		
+	
+
+
+			$this->startovne_eu = $this->startovne_z_db_eu;
 	    }
 	}	
 
@@ -1547,10 +1825,10 @@ na +420 776131313.';
 	public function VypisPrihlasek(){
 	    //$this->Prevod();
 	    $str = false;
-	    if($this->IdZavodu == 6){ // cc licence
+	    if($this->IdZavodu == 60000){ // cc licence
 		$str .= $this->VypisPrihlasekEnduro();
 	    }
-	    elseif($this->IdZavodu == 9){ //cc hobby
+	    elseif($this->IdZavodu == 90000){ //cc hobby
 		$sql2 = "SELECT $this->sqlprihlaskyjednotlivci.*,DATE_FORMAT($this->sqlprihlaskyjednotlivci.datum_narozeni,'%Y') AS rocnik,$this->sqlkategorie.nazev_k AS nazev_kategorie,$this->sqlkategorie.id_kategorie FROM $this->sqlprihlaskyjednotlivci,$this->sqlkategorie WHERE $this->sqlprihlaskyjednotlivci.id_zavodu = :id_zavodu AND $this->sqlprihlaskyjednotlivci.poradi_podzavodu = :poradi_podzavodu AND $this->sqlprihlaskyjednotlivci.id_kategorie = $this->sqlkategorie.id_kategorie "
 			  . "ORDER BY "
 			  . "$this->sqlkategorie.poradi ASC,$this->sqlprihlaskyjednotlivci.prijmeni_1 ASC";
@@ -1653,7 +1931,9 @@ na +420 776131313.';
 			}
 			elseif($racer_type == 2 || $racer_type == 3 || $racer_type == 6){
 			    $sql1 = "SELECT $this->sqlprihlaskytymy.*,$this->sqlkategorie.nazev_k AS nazev_kategorie,$this->sqlkategorie.id_kategorie FROM $this->sqlprihlaskytymy,$this->sqlkategorie WHERE $this->sqlprihlaskytymy.id_zavodu = :id_zavodu AND $this->sqlprihlaskytymy.id_kategorie = $this->sqlkategorie.id_kategorie AND $this->sqlprihlaskytymy.poradi_podzavodu = :poradi_podzavodu ORDER BY zaplaceno ASC,nazev_tymu ASC,$this->sqlkategorie.id_kategorie ASC";
-                            $sth1 = $this->db->prepare($sql1);
+                    
+			 
+			    $sth1 = $this->db->prepare($sql1);
 			    $sth1->execute(Array(':id_zavodu' => $this->IdZavodu ,':poradi_podzavodu' => $i));
 			    if($sth1->rowCount()){
 				if($this->pocet_podzavodu > 1){
@@ -1727,6 +2007,7 @@ na +420 776131313.';
 		    if($sth1->rowCount()){
 			$dbdata1 = $sth1->fetchObject();
 			$racer_type = $dbdata1->typ_zavodnika;
+			//echo $racer_type;
                         
 			if($racer_type == 1){
 			    $sql2 = "SELECT $this->sqlprihlaskyjednotlivci.*,DATE_FORMAT($this->sqlprihlaskyjednotlivci.datum_narozeni,'%Y') AS rocnik,$this->sqlkategorie.nazev_k AS nazev_kategorie,$this->sqlkategorie.id_kategorie FROM $this->sqlprihlaskyjednotlivci,$this->sqlkategorie WHERE $this->sqlprihlaskyjednotlivci.id_zavodu = $this->IdZavodu AND $this->sqlprihlaskyjednotlivci.poradi_podzavodu = $i AND $this->sqlprihlaskyjednotlivci.id_kategorie = $this->sqlkategorie.id_kategorie "
@@ -1757,7 +2038,7 @@ na +420 776131313.';
 				//$str .= '<th class="text-center" style="width:4%">#</th>';
 				$str .= '<th style="width:24%">Příjmení a jméno</th>';
 				$str .= '<th style="width:30%">Tým nebo bydliště</th>';
-				$str .= '<th style="width:5%" class="text-center">Ročník</th>';
+				//$str .= '<th style="width:5%" class="text-center">Ročník</th>';
 				$str .= '<th style="width:5%" class="text-center">Stát</th>';
 				$str .= '<th style="width:24%" class="text-center">Kategorie</th>';
 				$str .= '<th  style="width:8%" class="text-center">Startovné</th>';
@@ -1767,7 +2048,7 @@ na +420 776131313.';
 				    //$str .= '<td class="text-center">'.$k.'</td>';
 				    $str .= '<td>'.$dbdata2->prijmeni_1.' '.$dbdata2->jmeno_1.'</td>';
 				    $str .= '<td>'.$dbdata2->prislusnost.'</td>';
-				    $str .= '<td class="text-center">'.$dbdata2->rocnik.'</td>';
+				  //  $str .= '<td class="text-center">'.$dbdata2->rocnik.'</td>';
 				    $str .= '<td class="text-center">'.$dbdata2->stat.'</td>';
 				    $str .= '<td class="text-center">'.$dbdata2->nazev_kategorie.'</td>';
 				    $str .= '<td class="text-center">'.$dbdata2->zaplaceno.'</td>';
@@ -1779,6 +2060,7 @@ na +420 776131313.';
 			}
 			elseif($racer_type == 2 || $racer_type == 3 || $racer_type == 4 || $racer_type == 6){
 			    $sql1 = "SELECT $this->sqlprihlaskytymy.*,$this->sqlkategorie.nazev_k AS nazev_kategorie,$this->sqlkategorie.id_kategorie FROM $this->sqlprihlaskytymy,$this->sqlkategorie WHERE $this->sqlprihlaskytymy.id_zavodu = :id_zavodu AND $this->sqlprihlaskytymy.id_kategorie = $this->sqlkategorie.id_kategorie AND $this->sqlprihlaskytymy.poradi_podzavodu = :poradi_podzavodu ORDER BY zaplaceno ASC,nazev_tymu ASC,$this->sqlkategorie.id_kategorie ASC";
+			// echo $sql1;   
 			    $sth1 = $this->db->prepare($sql1);
 			    $sth1->execute(Array(':id_zavodu' => $this->IdZavodu ,':poradi_podzavodu' => $i));
 			    if($sth1->rowCount()){
@@ -1837,7 +2119,7 @@ na +420 776131313.';
 			}
 
 			elseif($racer_type == 7){
-			    $sql1 = "SELECT $this->sqlprihlaskytymy.*,$this->sqlkategorie.nazev_k AS nazev_kategorie,$this->sqlkategorie.id_kategorie FROM $this->sqlprihlaskytymy,$this->sqlkategorie WHERE $this->sqlprihlaskytymy.id_zavodu = :id_zavodu AND $this->sqlprihlaskytymy.id_kategorie = $this->sqlkategorie.id_kategorie AND $this->sqlprihlaskytymy.poradi_podzavodu = :poradi_podzavodu ORDER BY ids ASC";
+			    $sql1 = "SELECT $this->sqlprihlaskytymy.*,$this->sqlkategorie.nazev_k AS nazev_kategorie,$this->sqlkategorie.id_kategorie FROM $this->sqlprihlaskytymy,$this->sqlkategorie WHERE $this->sqlprihlaskytymy.id_zavodu = :id_zavodu AND $this->sqlprihlaskytymy.id_kategorie = $this->sqlkategorie.id_kategorie AND $this->sqlprihlaskytymy.poradi_podzavodu = :poradi_podzavodu  AND $this->sqlprihlaskytymy.ids IS NOT NULL   ORDER BY ids ASC";
 			    $sth1 = $this->db->prepare($sql1);
 			    $sth1->execute(Array(':id_zavodu' => $this->IdZavodu ,':poradi_podzavodu' => $i));
 			    if($sth1->rowCount()){
@@ -2047,7 +2329,7 @@ na +420 776131313.';
 	}
 	
 
-        public function Ponozky(){
+        public function Ponozky1(){
 	    $noha = Array();
 	    $noha['35-38'] = '35-38';
 	    $noha['39-42'] = '39-42';
@@ -2056,12 +2338,13 @@ na +420 776131313.';
 	}
 
         
-        public function Ponozky1(){
+        public function Ponozky(){
 	    $noha = Array();
-	    $noha['36-39'] = '36-39';
-	    $noha['40-42'] = '40-42';
-	    $noha['43-45'] = '43-45';
-	    $noha['46-48'] = '46-48';
+	    $noha['27-30'] = '27-30';
+	    $noha['31-34'] = '31-34';
+	    $noha['35-38'] = '35-38';
+	    $noha['39-42'] = '39-42';
+	    $noha['43-46'] = '43-46';
 	    return $noha;
 	}
 	

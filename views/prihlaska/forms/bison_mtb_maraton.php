@@ -4,6 +4,7 @@
 <input type="hidden" name="poradi_podzavodu" value="<?php echo $poradi_podzavodu ?>" />
 
 
+
 <div class="form-group">
     <input type="text" name="jmeno_1" class="form-control required" placeholder="Meno" value="<?php echo (isset($udaje['jmeno_1'])) ? ($udaje['jmeno_1']) : ('') ?>" />
 </div>

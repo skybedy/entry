@@ -6,56 +6,42 @@ class Auth{
         $pas = false;
         $id_zavodu = Session::get('race_id');
         switch($id_zavodu){
-            case 1:
-                $log = 'sikland_winter_race';
-                $pas = 'k45qvKlW25';
+            case 10000:
+                $log = 'priborsky_beh';
+                $pas = 'KoRce4kjq';
             break;
-            case 7:
+            case 2:
+                $log = 'perun';
+                $pas = 'k45qvL3kqKa23';
+            break;
+            case 1:
+                $log = 'beh_na_radhost';
+                $pas = 'KlWqvLKj54Lk';
+            break;
+            case 9000:
+                $log = 'z3_triatlon';
+                $pas = 'Lk4nherTPo';
+            break;
+            case 3:
                 $log = 'novojicinsky_pulmaraton';
                 $pas = 'behajicidroni2023';
             break;
-            case 3:
-                $log = 'priborsky_beh';
-                $pas = 'kloFs54Uq54';
-            break;
-            case 8: // slezska harta
-                $log = 'harta_mtb';
-                $pas = 'low54he4N';
-            break;
-            case 5: // welzl
-                $log = 'welzl';
-                $pas = 'XLk5qKHwGtswt';
-            break;
-            case 10:
-                $log = 'senovrun';
-                $pas = 'e2PfFKtKj6';
-            break;
-            case 15: // zatopek
-                $log = 'brkez';
-                $pas = '54qwTweLoeO3Q4';
-            break;
-            case 16: // 3xtop
-                $log = '3xtop';
-                $pas = 'KoweLo54S';
-            break;
-            case 17: // vetrky
-                $log = 'vetrkovice';
-                $pas = '5Qt42LLqK5Q4';
-            break;
-            case 18: // biatlonubri
+            case 6: // biatlonubri
                 $log = 'biatlon_zubri';
                 $pas = '5mqU2LLqOujQ4';
             break;
-            case 19: // biatlonubri
-                $log = 'detmarovicka10';
-                $pas = 'koq54Oiwe';
+            case 4: // Doberska 5
+                $log = 'doberska_5';
+                $pas = 'Kj54Rtwe54';
             break;
-            case 31: // behnjparkem
-                $log = 'bnjp';
+            case 7000: // certak triatlon
+                $log = 'dari';
                 $pas = 'KoJhtPo754';
             break;
-
-
+            case 1900: // hradek triatlon
+                $log = 'triatlon_hradek';
+                $pas = 'LkoU54KjeI';
+            break;
             
 
         }

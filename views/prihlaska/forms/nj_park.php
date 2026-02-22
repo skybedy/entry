@@ -7,7 +7,7 @@
     <select name="poradi_podzavodu" class="form-control required placeholder">
 	<option value="" selected disabled>Vyberte trať</option>
 	<option value="1" <?php echo ((isset($udaje['poradi_podzavodu']) && $udaje['poradi_podzavodu'] == 1) ? ('selected="selected"') : ('')) ?>>5.5km</option>
-	<option value="2" <?php echo ((isset($udaje['poradi_podzavodu']) && $udaje['poradi_podzavodu'] == 2) ? ('selected="selected"') : ('')) ?>>10km</option>
+	<option value="2" <?php echo ((isset($udaje['poradi_podzavodu']) && $udaje['poradi_podzavodu'] == 2) ? ('selected="selected"') : ('')) ?>>9.5km</option>
     </select>
 </div>
 

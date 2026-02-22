@@ -44,7 +44,7 @@
 	    <select name="rok_narozeni" class="form-control required placeholder">
 		<option value="" selected disabled>Rok narození</option>
 		<?php
-		    for($j=1924;$j<=2008;$j++){
+		    for($j=1924;$j<=2009;$j++){
 			    echo '<option value="'.$j.'" '.((isset($udaje['rok_narozeni']) && $udaje['rok_narozeni'] == $j) ? 'selected="selected"' : '').'>'.$j.'</option>';
 		    }
 		?>

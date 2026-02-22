@@ -1391,6 +1391,7 @@ na +420 776131313.';
 			$mail1->Body .= ($this->telefon_na_poradatele == true) ? ('Tel: '.$this->telefon_na_poradatele) : ('');
 			$mail1->Body .= '<hr />';
 		    }
+		    
 		    if(!$mail1->Send()){
 			echo "<p>Vznikl nejaky problem a zprava nebyla odeslana. Pokud muzete, kontaktujte nas prosim bud telefonicky na 776131313, nebo pomoci e-mailu na adresu <a href=\"mailto:info@timechip.cz\">info@timechip.cz</a>.</p>";
 			exit;
