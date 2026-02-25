@@ -173,7 +173,7 @@ class Bootstrap {
      */
     private function _error() {
         require $this->_controllerPath . $this->_errorFile;
-        $this->_controller = new Error();
+        $this->_controller = new Error_Controller();
         $this->_controller->index();
         return false;
     }
